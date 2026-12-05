@@ -5033,13 +5033,13 @@ function wrapper.Py_TYPE(ob)
 end
 
 function wrapper.PyType_HasFeature(type, feature)
-    return 0 ~= bit.band(type.tp_flags, feature)
+    return 0 ~= type.tp_flags & feature
 end
 
 -- object.h:
 
 -- there are so many...
-wrapper.Py_TPFLAGS_LONG_SUBCLASS = bit.lshift(1, 24)
+wrapper.Py_TPFLAGS_LONG_SUBCLASS = 1 << 24
 
 function wrapper.PyType_FastSubclass(type, flag)
 	return wrapper.PyType_HasFeature(type, flag)
